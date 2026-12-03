@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* The v3 upgrade docs quote class names in prose, and automatic source
+/* The old upgrade docs quote class names in prose, and automatic source
    detection turns those quotes into real (sometimes invalid) utilities. */
 @source not "../plans";
 @source not "../V3_UPGRADE_PLAN.md";
@@ -9,408 +9,125 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-transparent: transparent;
-
-  /* Palette: "Stone & Pine". Warm stone neutrals read as plaster, paper and
-     limestone; a deep pine-teal carries actions; clay and ochre are material
-     accents used sparingly. Every neutral shares hue 60-85 so greys never go
-     blue next to photography. Contrast pairs are listed beside the semantic
-     tokens below. */
-
-  /* Gray scale, retuned to warm stone. Components still use gray-* directly,
-     so this is what most of the site actually renders. */
-  --color-gray-50: oklch(0.985 0.005 85);
-  --color-gray-100: oklch(0.955 0.007 80);
-  --color-gray-200: oklch(0.91 0.009 75);
-  --color-gray-300: oklch(0.87 0.01 75);
-  --color-gray-400: oklch(0.71 0.012 70);
-  --color-gray-500: oklch(0.55 0.013 65);
-  --color-gray-600: oklch(0.47 0.012 60);
-  --color-gray-700: oklch(0.37 0.011 60);
-  --color-gray-800: oklch(0.27 0.009 60);
-  --color-gray-900: oklch(0.2 0.012 60);
-  --color-gray-950: oklch(0.15 0.008 60);
-
-  /* Blue scale, retuned to pine. Links, status dots and the spinner. */
-  --color-blue-50: oklch(0.97 0.013 210);
-  --color-blue-100: oklch(0.94 0.025 210);
-  --color-blue-200: oklch(0.88 0.045 212);
-  --color-blue-300: oklch(0.8 0.065 214);
-  --color-blue-400: oklch(0.72 0.075 214);
-  --color-blue-500: oklch(0.6 0.085 218);
-  --color-blue-600: oklch(0.49 0.075 220);
-  --color-blue-700: oklch(0.42 0.07 222);
-  --color-blue-800: oklch(0.36 0.058 224);
-  --color-blue-900: oklch(0.3 0.045 226);
-
-  /* Brand */
-  --color-pine: oklch(0.42 0.07 222); /* actions; paper on pine 7.6:1 */
-  --color-pine-light: oklch(0.49 0.075 220); /* hover */
-  --color-pine-tint: oklch(0.78 0.07 210); /* pine for dark surfaces */
-  --color-clay: oklch(0.56 0.135 40); /* accent; 4.7:1 on paper */
-  --color-clay-deep: oklch(0.48 0.12 35);
-  --color-ochre: oklch(0.78 0.12 75); /* highlight, never text on light */
-  --color-paper: oklch(0.97 0.008 85); /* text on pine/clay/photos */
-
-  --color-white: oklch(0.997 0.002 85);
-  --color-black: oklch(0.2 0.012 60);
-
-  /* Red Scale for Errors */
-  --color-red-600: oklch(0.55 0.2 27);
-  --color-red-400: oklch(0.68 0.18 25);
-
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-
-  /* Animation Variables */
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-}
-
-/* Motion tokens. `static` because hand-written CSS and inline styles reference
-   these by name; without it Tailwind emits only the ones a utility happens to
-   use and the rest resolve to nothing at runtime. */
-@theme static {
-  /* Easing. Overriding --ease-out and --ease-in-out is deliberate — it upgrades
-     every existing Tailwind ease-out / ease-in-out utility to the strong curve. */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-
-  /* Duration scale. UI motion stays at or under 300ms. See V3_UPGRADE_PLAN.md §5. */
-  --duration-press: 160ms;
-  --duration-tooltip: 180ms;
-  --duration-dropdown: 220ms;
-  --duration-modal: 320ms;
-  --duration-enter: 280ms;
-}
-
-/* Semantic tokens (shadcn convention). Light-mode contrast: foreground 17:1,
-   muted-foreground 5.8:1, primary 7.9:1. Dark: 16.8:1, 7.7:1, 9.2:1. */
+/* Palette: "Concrete". Six colours per mode, nothing else. The accent is for
+   links and the one main call to action only.
+   Contrast on bg — light: ink 14.4:1, muted 5.5:1, accent 5.3:1.
+                    dark:  ink 14.9:1, muted 6.6:1, accent 7.8:1.
+   Muted and accent stay above 4.5:1 on ph too. */
 :root {
-  --background: oklch(0.985 0.005 85);
-  --foreground: oklch(0.2 0.012 60);
-  --card: oklch(0.997 0.002 85);
-  --card-foreground: oklch(0.2 0.012 60);
-  --popover: oklch(0.997 0.002 85);
-  --popover-foreground: oklch(0.2 0.012 60);
-  --primary: oklch(0.42 0.07 222);
-  --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: oklch(0.955 0.007 80);
-  --secondary-foreground: oklch(0.2 0.012 60);
-  --muted: oklch(0.955 0.007 80);
-  --muted-foreground: oklch(0.5 0.013 60);
-  --accent: oklch(0.94 0.025 210);
-  --accent-foreground: oklch(0.3 0.045 226);
-  --brand: oklch(0.56 0.135 40);
-  --brand-foreground: oklch(0.997 0.002 85);
-  --brand-muted: oklch(0.95 0.025 45);
-  --brand-muted-foreground: oklch(0.45 0.11 38);
-  --success: oklch(0.55 0.12 150);
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.985 0.005 85);
-  --border: oklch(0.91 0.009 75);
-  --input: oklch(0.87 0.01 75);
-  --ring: oklch(0.6 0.085 218);
+  --bg: #eeedea;
+  --ink: #1c1d1f;
+  --muted: #5e5f62;
+  --line: #d6d5d1;
+  --ph: #deddd9;
+  --accent: #7a5c3a;
+  --danger: #a3302a;
 }
 
 .dark {
-  --background: oklch(0.17 0.008 60);
-  --foreground: oklch(0.955 0.006 85);
-  --card: oklch(0.21 0.009 60);
-  --card-foreground: oklch(0.955 0.006 85);
-  --popover: oklch(0.21 0.009 60);
-  --popover-foreground: oklch(0.955 0.006 85);
-  --primary: oklch(0.78 0.07 210);
-  --primary-foreground: oklch(0.2 0.03 222);
-  --secondary: oklch(0.27 0.009 60);
-  --secondary-foreground: oklch(0.955 0.006 85);
-  --muted: oklch(0.27 0.009 60);
-  --muted-foreground: oklch(0.72 0.012 75);
-  --accent: oklch(0.3 0.035 222);
-  --accent-foreground: oklch(0.955 0.006 85);
-  --brand: oklch(0.72 0.12 45);
-  --brand-foreground: oklch(0.2 0.012 60);
-  --brand-muted: oklch(0.3 0.05 40);
-  --brand-muted-foreground: oklch(0.85 0.07 50);
-  --success: oklch(0.75 0.13 150);
-  --destructive: oklch(0.68 0.18 25);
-  --destructive-foreground: oklch(0.2 0.012 60);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.72 0.075 214);
+  --bg: #141516;
+  --ink: #e9e8e5;
+  --muted: #9c9b98;
+  --line: #2b2c2e;
+  --ph: #222325;
+  --accent: #c9a27a;
+  --danger: #e08a80;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-line: var(--line);
+  --color-ph: var(--ph);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-brand-muted: var(--brand-muted);
-  --color-brand-muted-foreground: var(--brand-muted-foreground);
-  --color-success: var(--success);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@utility container {
+@theme {
+  --color-transparent: transparent;
+  --color-white: #fff;
+  --color-black: #000;
+}
+
+/* Page width: 1280px of content, about 5% side padding on smaller screens. */
+@utility wrap {
+  width: min(1280px, 90%);
   margin-inline: auto;
-  padding-inline: 2rem;
-  @media (width >= 640px) {
-    max-width: none;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
+}
+
+/* Vertical rhythm between home page sections. */
+@utility section-space {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+
+/* Small uppercase-free label used for captions and meta lines. */
+@utility meta {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Text link in the accent colour. Underline sits a little below the text. */
+@utility link-accent {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 2px;
   }
 }
 
-/* Modern surface + glass utilities and unified brand gradients */
-@utility card {
-  display: block;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02))
-    , color-mix(in oklab, var(--color-card) 94%, transparent);
-  color: var(--color-foreground);
-  border: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
-  backdrop-filter: blur(8px) saturate(120%);
-}
-
-@utility glass {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02))
-    , color-mix(in oklab, var(--color-card) 92%, transparent);
-  border: 1px solid color-mix(in oklab, var(--color-border) 40%, transparent);
-  backdrop-filter: blur(10px) saturate(120%);
-}
-
-@utility nav-surface {
-  background: transparent;
-  backdrop-filter: blur(0px) saturate(100%);
-  transition:
-    backdrop-filter 220ms var(--ease-out),
-    background-color 220ms var(--ease-out);
-
-  /* Reduced motion: the bar still turns opaque, just without the blur ramp. */
-  @media (prefers-reduced-motion: reduce) {
-    transition: background-color 220ms var(--ease-out);
-  }
-
-  &[data-scrolled] {
-    background-color: color-mix(in oklab, var(--color-background) 72%, transparent);
-    backdrop-filter: blur(16px) saturate(180%);
-
-    /* Scroll edge: a short fade where content passes under the chrome,
-       instead of a drop shadow that reads as a floating card. */
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 100% 0 auto 0;
-      height: 24px;
-      pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--color-background) 72%, transparent),
-        transparent
-      );
-      backdrop-filter: blur(4px);
-      mask-image: linear-gradient(to bottom, black, transparent);
-    }
-  }
-}
-
-/* Brand gradient tokens */
-@layer theme {
-  :root {
-    --gradient-brand: linear-gradient(135deg, var(--color-pine) 0%, var(--color-clay) 50%, var(--color-ochre) 100%);
-    --gradient-accent-soft: linear-gradient(135deg, color-mix(in oklab, var(--color-pine) 12%, transparent), color-mix(in oklab, var(--color-clay) 12%, transparent));
-  }
-}
-
-@utility text-gradient-brand {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gradient-brand {
-  background: var(--gradient-brand);
-}
-
-@utility divider-brand {
-  background: linear-gradient(90deg, var(--color-pine), var(--color-clay), var(--color-ochre));
-}
-
-@utility loader {
-  width: 48px;
-  height: 48px;
-  margin: auto;
-  position: relative;
-
-  &:before {
-    content: '';
-    width: 48px;
-    height: 5px;
-    background: var(--color-ochre);
-    position: absolute;
-    top: 60px;
-    left: 0;
-    border-radius: 50%;
-    animation: shadow324 0.5s linear infinite;
-  }
-
-  &:after {
-    content: '';
-    width: 100%;
-    height: 100%;
-    background: var(--color-ochre);
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    animation: jump7456 0.5s linear infinite;
-  }
-}
-
-@layer components {
-  @keyframes jump7456 {
-    15% {
-      border-bottom-right-radius: 50%;
-    }
-
-    25% {
-      transform: translateY(9px) rotate(22.5deg);
-    }
-
-    50% {
-      transform: translateY(18px) scale(1, 0.9) rotate(45deg);
-      border-bottom-right-radius: 40px;
-    }
-
-    75% {
-      transform: translateY(9px) rotate(67.5deg);
-    }
-
-    100% {
-      transform: translateY(0) rotate(90deg);
-    }
-  }
-
-  @keyframes shadow324 {
-    0%,
-    100% {
-      transform: scale(1, 1);
-    }
-
-    50% {
-      transform: scale(1.2, 1);
-    }
-  }
-
-  /* Bento Grid Animations */
-  @keyframes spin-slow {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 5px color-mix(in oklab, var(--color-clay) 40%, transparent);
-    }
-    50% {
-      box-shadow: 0 0 20px color-mix(in oklab, var(--color-clay) 40%, transparent);
-    }
-  }
-
-  .animate-spin-slow {
-    animation: spin-slow 3s linear infinite;
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
+/* Quiet link: ink text, underline on hover only. */
+@utility link-quiet {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease-out;
+  &:hover {
+    text-decoration-color: currentColor;
   }
 }
 
 @layer base {
-  /* Border color compatibility for Tailwind v4 */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-border);
+    border-color: var(--line);
   }
 
-  /* Base body styles */
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
   }
 
-  /* Tracking is size-specific. Large text reads loose as it grows; small text
-     needs a little air. Body sits at 0. */
-  h1, .text-display {
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 500;
     font-optical-sizing: auto;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
+    line-height: 1.08;
   }
 
   h2 {
@@ -419,253 +136,43 @@
   }
 
   h3 {
-    letter-spacing: -0.01em;
-    line-height: 1.25;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
   }
 
-  .text-caption,
-  small {
-    letter-spacing: 0.01em;
+  ::selection {
+    background-color: var(--ink);
+    color: var(--bg);
   }
 
-  /* Mobile platform baseline. Each line removes one "this is a website" tell.
-     See plans/013-mobile-platform-baseline.md for the why behind each. */
-  html {
-    /* Kill the grey flash the browser paints over tapped elements. Every
-       tappable element gets its own :active state below to replace it. */
-    -webkit-tap-highlight-color: transparent;
-    /* No font inflation when the phone rotates to landscape. */
-    -webkit-text-size-adjust: 100%;
-  }
-
-  html,
-  body {
-    /* Stop Android pull-to-refresh and the whole-page iOS rubber band.
-       Required before the lightbox drag-to-dismiss in plan 007 can work. */
-    overscroll-behavior: none;
-  }
-
-  /* Controls are controls: instant click, no text selection, no long-press
-     callout. Never apply these to body copy — users copy addresses and
-     error messages, and that is content. */
-  button,
-  a,
-  [role='button'],
-  summary {
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-
-  /* Press feedback. The browser's tap highlight is gone, so every tappable
-     element must respond on press, not on release. 160ms, ease-out. */
-  button:active:not([data-no-press]),
-  a:active:not([data-no-press]),
-  [role='button']:active:not([data-no-press]) {
-    transform: scale(0.97);
-  }
-
-  button:not([data-no-press]),
-  a:not([data-no-press]),
-  [role='button']:not([data-no-press]) {
-    transition: transform var(--duration-press) var(--ease-out);
-  }
-
-  /* Reduced motion keeps the press feedback — it is direct manipulation,
-     not decoration — but drops the scale in favour of opacity. */
-  @media (prefers-reduced-motion: reduce) {
-    button:active,
-    a:active,
-    [role='button']:active {
-      transform: none;
-      opacity: 0.7;
-    }
-  }
-
-  /* Inner scrollers keep their own bounce but must not move the page behind
-     them. `none` on the root, `contain` on children. */
-  .lightbox-scroll {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  /* Paper grain. A fine, static noise tile over a slight warm fall-off, like
-     cold-pressed paper or plaster. No repeating pattern, so nothing for the
-     eye to lock onto or shimmer while scrolling. Dark speckles on light, light
-     speckles on dark; the tile is 160px and rasterised once. */
-  :root {
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    --grain-fade: oklch(0.96 0.01 80);
-  }
-  .dark {
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.92 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    --grain-fade: oklch(0.15 0.007 60);
-  }
-  .background {
-    background-color: var(--color-background);
-    background-image:
-      var(--grain),
-      linear-gradient(180deg, var(--color-background), var(--grain-fade));
-    background-size: 160px 160px, 100% 100%;
-  }
-
-  /* Focus. One indicator for every control, keyboard only: :focus-visible
-     never fires on a mouse click, so nothing lights up when a button is
-     pressed. A thin brand outline held just off the element, and outlines
-     follow border-radius, so it traces pills and cards cleanly. Components
-     set no focus styles of their own; the contact form only recolours the
-     outline for its error and success states. */
-  :root {
-    --focus-ring: var(--color-ring);
-  }
+  /* One focus indicator for every control, keyboard only. */
   :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
-  /* Fields already have a border to hug; a wide gap would float the ring. */
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
     outline-offset: 1px;
   }
 
-  /* Skip link specific styling */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  .sr-only:focus-visible,
-  .focus\:not-sr-only:focus-visible {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: inherit;
-    margin: inherit;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-  }
-
-  /* Smooth scrolling for better UX */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Reduced motion: drop movement, keep opacity and colour feedback. */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      /* Stop looping/keyframed motion outright. */
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-    }
-
-    /* Transitions survive, but only for properties that do not move anything. */
-    *,
-    *::before,
-    *::after {
-      transition-property: opacity, color, background-color, border-color,
-        box-shadow, fill, stroke !important;
-      transition-duration: 150ms !important;
-    }
-
+  @media (prefers-reduced-motion: no-preference) {
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
     }
   }
 }
 
-/* ── View transitions ───────────────────────────────────────────────────────
-   Outside any @layer so these rules are not ranked below the defaults.
-   Movement only where the navigation has a direction. Travel is a percentage
-   of the page's own width, so it scales from phone to desktop. */
-@keyframes vt-slide-in-right {
-  from { transform: translateX(6%); opacity: 0; }
-  to   { transform: translateX(0);  opacity: 1; }
-}
-@keyframes vt-slide-out-left {
-  from { transform: translateX(0);   opacity: 1; }
-  to   { transform: translateX(-3%); opacity: 0; }
-}
-@keyframes vt-slide-in-left {
-  from { transform: translateX(-6%); opacity: 0; }
-  to   { transform: translateX(0);   opacity: 1; }
-}
-@keyframes vt-slide-out-right {
-  from { transform: translateX(0);  opacity: 1; }
-  to   { transform: translateX(3%); opacity: 0; }
-}
-@keyframes vt-fade-in  { from { opacity: 0; } }
-@keyframes vt-fade-out { to   { opacity: 0; } }
-
-::view-transition-new(.nav-forward) {
-  animation: vt-slide-in-right var(--duration-enter) var(--ease-out) both;
-}
-::view-transition-old(.nav-forward) {
-  animation: vt-slide-out-left var(--duration-enter) var(--ease-out) both;
-}
-::view-transition-new(.nav-back) {
-  animation: vt-slide-in-left var(--duration-enter) var(--ease-out) both;
-}
-::view-transition-old(.nav-back) {
-  animation: vt-slide-out-right var(--duration-enter) var(--ease-out) both;
-}
-
-/* The project image morph. Both snapshots fill the moving box and crop rather
-   than stretch, because the card (4:3) and its target differ in aspect. */
-::view-transition-group(.morph) {
-  animation-duration: var(--duration-modal);
-  animation-timing-function: var(--ease-out);
-}
-::view-transition-old(.morph),
-::view-transition-new(.morph) {
-  height: 100%;
-  object-fit: cover;
-  animation-duration: var(--duration-modal);
-}
-
-/* The navbar holds completely still and stays above the sliding page. The old
-   snapshot is hidden so two copies of the bar never overlap. */
-::view-transition-group(site-header) {
-  animation: none;
-  z-index: 100;
-}
-::view-transition-old(site-header) {
-  display: none;
-}
-::view-transition-new(site-header) {
-  animation: none;
-}
-
-/* The overlay would otherwise swallow clicks for the length of a transition. */
-::view-transition {
-  pointer-events: none;
-}
-
-/* Reduced motion: a cross-fade, with no travel and no morph. */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(.nav-forward),
-  ::view-transition-new(.nav-back),
-  ::view-transition-new(.morph) {
-    animation: vt-fade-in var(--duration-enter) var(--ease-out) both;
+/* The one entrance on the site: the hero fades in once. It runs in CSS, so
+   the content is in the HTML and visible without JavaScript. */
+@keyframes hero-fade {
+  from {
+    opacity: 0;
   }
-  ::view-transition-old(.nav-forward),
-  ::view-transition-old(.nav-back),
-  ::view-transition-old(.morph) {
-    animation: vt-fade-out var(--duration-enter) var(--ease-out) both;
-  }
-  ::view-transition-group(.morph) {
-    animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fade {
+    animation: hero-fade 500ms ease-out both;
   }
 }

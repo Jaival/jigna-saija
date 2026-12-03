@@ -2,26 +2,27 @@ import Footer from '@/components/footer';
 import Navbar from '@/components/navBar';
 import { Providers } from '@/components/provider';
 import { Toaster } from '@/components/ui/toaster';
-import BackToTop from '@/components/BackToTop';
 import { ThemeColorSync } from '@/components/ThemeColorSync';
 import { Analytics } from '@vercel/analytics/next';
 import { Metadata, Viewport } from 'next';
-import { Titillium_Web } from 'next/font/google';
+import { Archivo, Inter } from 'next/font/google';
 import React from 'react';
 import './globals.css';
 
-// const figtree = Figtree({
-//   weight: ['300', '400', '500', '600', '700', '800', '900'],
-//   subsets: ['latin'],
-//   display: 'swap',
-//   variable: '--font-figtree',
-// });
+// Headings and the logo. Variable, with the width axis so the logo can use a
+// condensed cut of the same family.
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  display: 'swap',
+  variable: '--font-archivo',
+});
 
-const titillium = Titillium_Web({
-  weight: ['200', '300', '400', '600', '700', '900'],
+const inter = Inter({
+  weight: ['400', '500'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-titillium-web',
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
@@ -31,45 +32,40 @@ export const metadata: Metadata = {
     default: 'Jigna Saija | Architect & Interior Designer',
   },
   description:
-    'I am an architect and interior designer specializing in modern and sustainable design solutions.',
+    'Jigna Saija is an architect and interior designer in Ahmedabad. Homes, offices and interiors, from first layout to handover.',
   keywords: [
     'architect',
     'interior designer',
-    'sustainable design',
-    'modern architecture',
+    'Ahmedabad',
+    'residential architecture',
+    'office interiors',
   ],
-  creator: 'Jaival Saija',
+  creator: 'Jigna Saija',
   openGraph: {
     url: 'https://jignasaija.vercel.app/',
     type: 'website',
     locale: 'en_US',
     title: 'Jigna Saija | Architect & Interior Designer',
     description:
-      'Professional architect and interior designer specializing in modern and sustainable design solutions.',
+      'Architect and interior designer in Ahmedabad. Homes, offices and interiors, from first layout to handover.',
     siteName: 'Jigna Saija Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Jigna Saija | Architect & Interior Designer',
     description:
-      'Professional architect and interior designer specializing in modern and sustainable design solutions.',
+      'Architect and interior designer in Ahmedabad. Homes, offices and interiors, from first layout to handover.',
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfaf6' },
-    { media: '(prefers-color-scheme: dark)', color: '#120f0c' },
+    { media: '(prefers-color-scheme: light)', color: '#eeedea' },
+    { media: '(prefers-color-scheme: dark)', color: '#141516' },
   ],
   colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
-  // Lets the page paint under the notch and the home indicator. Without
-  // this, every env(safe-area-inset-*) resolves to 0px — see plan 014.
-  viewportFit: 'cover',
-  // Android Chrome: the software keyboard shrinks the layout viewport, so
-  // 100dvh and bottom-pinned UI react the way they already do on iOS.
-  interactiveWidget: 'resizes-content',
 };
 
 export default function RootLayout({
@@ -83,30 +79,24 @@ export default function RootLayout({
     // element only, not to anything inside it.
     <html
       lang="en"
-      className={`${titillium.className} ${titillium.variable}`}
+      className={`${archivo.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased">
+      <body className="flex min-h-svh flex-col antialiased">
         <Providers>
           <ThemeColorSync />
-          {/* Skip to main content link for accessibility */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:px-6 focus:py-3 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:px-4 focus:py-3 focus:bg-ink focus:text-bg"
           >
             Skip to main content
           </a>
           <Navbar />
-          <main
-            id="main-content"
-            className="flex flex-col min-h-svh px-4 sm:px-8 md:px-16 lg:px-20 pt-20 md:pt-28 background"
-            role="main"
-          >
-            <div className="flex-1 py-4 md:py-8">{children}</div>
-            <Toaster />
-            <Footer />
+          <main id="main-content" className="flex-1">
+            {children}
           </main>
-          <BackToTop />
+          <Footer />
+          <Toaster />
         </Providers>
         <Analytics />
       </body>

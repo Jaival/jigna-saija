@@ -1,7 +1,6 @@
 import Footer from '@/components/footer';
 import Navbar from '@/components/navBar';
 import { Providers } from '@/components/provider';
-import { Toaster } from '@/components/ui/toaster';
 import { ThemeColorSync } from '@/components/ThemeColorSync';
 import { Analytics } from '@vercel/analytics/next';
 import { Metadata, Viewport } from 'next';
@@ -96,7 +95,6 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <Toaster />
         </Providers>
         <Analytics />
       </body>

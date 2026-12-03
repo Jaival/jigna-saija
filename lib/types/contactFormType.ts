@@ -1,27 +1,24 @@
 import { z } from 'zod';
 
-// Enhanced form values type
-export type FormValues = {
-  name: string;
-  email: string;
-  subject: string;
-  userMessage: string;
-};
-
-// Zod schema for validation using v4 APIs
 export const contactFormSchema = z.object({
-  name: z.string().min(1, { error: 'Your name is required' }),
-  email: z.email({ error: 'The email address is required' }),
-  subject: z.string().min(1, { error: 'A subject is required' }),
-  userMessage: z.string().min(1, { error: 'A message is required' }),
+  name: z
+    .string()
+    .trim()
+    .min(1, { error: 'Your name is required' })
+    .max(100, { error: 'Name is too long' }),
+  email: z
+    .email({ error: 'Enter a valid email address' })
+    .max(200, { error: 'Email is too long' }),
+  subject: z
+    .string()
+    .trim()
+    .min(1, { error: 'A subject is required' })
+    .max(150, { error: 'Subject is too long' }),
+  userMessage: z
+    .string()
+    .trim()
+    .min(1, { error: 'A message is required' })
+    .max(5000, { error: 'Message is too long' }),
 });
 
-// Type for API responses
-export type ContactFormResponse = {
-  message: string;
-  error?: string;
-  details?: any;
-};
-
-// Default export for backward compatibility
-export type { FormValues as default };
+export type ContactFormData = z.infer<typeof contactFormSchema>;

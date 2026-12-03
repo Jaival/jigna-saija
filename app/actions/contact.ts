@@ -1,273 +1,56 @@
 'use server';
 
-import { contactFormSchema } from '@/lib/types/contactFormType';
+import {
+  contactFormSchema,
+  type ContactFormData,
+} from '@/lib/types/contactFormType';
 import { transporter, mailOptions } from '@/lib/transporter';
 
-// Enhanced type for server action response
 type ActionState = {
   success?: boolean;
   message?: string;
   errors?: Record<string, string[]>;
 };
 
-function generateEmailContent(data: any) {
-  const sanitizedMessage = data.userMessage
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-
-  return {
-    subject: `New Contact: ${data.subject}`,
-    text: `Name: ${data.name}\nEmail: ${data.email}\nMessage: ${data.userMessage}`,
-    html: generateEmailHtml(data, sanitizedMessage),
-  };
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-function generateEmailHtml(data: any, sanitizedMessage: string) {
+function generateEmailHtml(data: ContactFormData) {
+  const name = escapeHtml(data.name);
+  const email = escapeHtml(data.email);
+  const subject = escapeHtml(data.subject);
+  const message = escapeHtml(data.userMessage);
+  const label =
+    'margin:0 0 4px;font-size:13px;color:#5e5f62;text-transform:uppercase;letter-spacing:0.04em;';
+  const value = 'margin:0 0 20px;font-size:16px;color:#1c1d1f;';
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-<title>New Contact Form Submission</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-  
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
-    color: #1a1511;
-    background: #fcfaf6;
-  }
-  
-  .container {
-    max-width: 600px;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  }
-  
-  .header {
-    background: linear-gradient(135deg, #135568 0%, #b45431 50%, #95402b 100%);
-    padding: 40px 32px;
-    text-align: center;
-    color: white;
-  }
-  
-  .header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: -0.025em;
-  }
-  
-  .header p {
-    font-size: 16px;
-    opacity: 0.9;
-    font-weight: 400;
-  }
-  
-  .content {
-    padding: 40px 32px;
-  }
-  
-  .field-group {
-    margin-bottom: 32px;
-  }
-  
-  .field-row {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-  
-  .field-row .field {
-    flex: 1;
-    margin-bottom: 0;
-  }
-  
-  .field {
-    background: #fcfaf6;
-    border: 1px solid #e5e0db;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
-    transition: all 0.2s ease;
-  }
-  
-  @media (max-width: 480px) {
-    .field-row {
-      flex-direction: column;
-      gap: 0;
-    }
-    
-    .field-row .field {
-      margin-bottom: 20px;
-    }
-  }
-  
-  .field:hover {
-    border-color: #d8d3cd;
-    background: #f3f0eb;
-  }
-  
-  .field-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #605954;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  
-  .field-value {
-    font-size: 16px;
-    color: #2a2522;
-    font-weight: 500;
-    word-wrap: break-word;
-  }
-  
-  .message-field {
-    background: #fffbf0;
-    border: 1px solid #e4ac59;
-  }
-  
-  .message-field:hover {
-    background: #fef3e2;
-    border-color: #c98a2e;
-  }
-  
-  .message-value {
-    white-space: pre-wrap;
-    line-height: 1.7;
-    font-size: 15px;
-    color: #443e3a;
-  }
-  
-  .divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, #e5e0db, transparent);
-    margin: 32px 0;
-  }
-  
-  .footer {
-    background: #fcfaf6;
-    padding: 24px 32px;
-    text-align: center;
-    border-top: 1px solid #e5e0db;
-  }
-  
-  .footer p {
-    font-size: 14px;
-    color: #77706a;
-    margin-bottom: 8px;
-  }
-  
-  .timestamp {
-    font-size: 12px;
-    color: #a6a09a;
-    font-weight: 500;
-  }
-  
-  .badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #135568 0%, #246a7e 100%);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    box-shadow: 0 2px 4px rgba(19, 85, 104, 0.2);
-  }
-  
-  @media (max-width: 640px) {
-    .container {
-      margin: 0;
-      border-radius: 0;
-    }
-    
-    .header, .content, .footer {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-    
-    .header {
-      padding-top: 32px;
-      padding-bottom: 32px;
-    }
-    
-    .header h1 {
-      font-size: 24px;
-    }
-    
-    .content {
-      padding-top: 32px;
-      padding-bottom: 32px;
-    }
-  }
-</style>
+<title>New contact form message</title>
 </head>
-<body>
-<div style="padding: 20px;">
-  <div class="container">
-    <div class="header">
-      <div class="badge">New Inquiry</div>
-      <h1>Contact Form Submission</h1>
-      <p>You have received a new message from your website</p>
-    </div>
-    
-    <div class="content">
-      <div class="field-group">
-        <div class="field-row">
-          <div class="field">
-            <div class="field-label">Full Name</div>
-            <div class="field-value">${data.name}</div>
-          </div>
-          
-          <div class="field">
-            <div class="field-label">Email Address</div>
-            <div class="field-value">${data.email}</div>
-          </div>
-        </div>
-        
-        <div class="field">
-          <div class="field-label">Subject</div>
-          <div class="field-value">${data.subject}</div>
-        </div>
-      </div>
-      
-      <div class="divider"></div>
-      
-      <div class="field message-field">
-        <div class="field-label">Message</div>
-        <div class="field-value message-value">${sanitizedMessage}</div>
-      </div>
-    </div>
-    
-    <div class="footer">
-      <p>This message was sent from your website contact form</p>
-      <div class="timestamp">Received on ${new Date().toLocaleString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZoneName: 'short',
-  })}</div>
-    </div>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6;color:#1c1d1f;">
+<div style="max-width:600px;margin:0 auto;">
+  <h1 style="margin:0 0 24px;font-size:20px;font-weight:600;color:#1c1d1f;">New message from the website</h1>
+  <div style="border-top:1px solid #d6d5d1;padding-top:20px;">
+    <p style="${label}">Name</p>
+    <p style="${value}">${name}</p>
+    <p style="${label}">Email</p>
+    <p style="${value}"><a href="mailto:${email}" style="color:#7a5c3a;">${email}</a></p>
+    <p style="${label}">Subject</p>
+    <p style="${value}">${subject}</p>
+    <p style="${label}">Message</p>
+    <p style="${value}white-space:pre-wrap;">${message}</p>
   </div>
+  <p style="margin:24px 0 0;border-top:1px solid #d6d5d1;padding-top:16px;font-size:13px;color:#5e5f62;">Sent from the contact form. Reply to this email to answer ${name}.</p>
 </div>
 </body>
 </html>`;
@@ -277,41 +60,44 @@ export async function submitContactForm(
   prevState: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  try {
-    // Extract form data
-    const data = {
-      name: formData.get('name') as string,
-      email: formData.get('email') as string,
-      subject: formData.get('subject') as string,
-      userMessage: formData.get('userMessage') as string,
+  // Honeypot: bots fill this hidden field. Pretend success, send nothing.
+  const honeypot = formData.get('website');
+  if (typeof honeypot === 'string' && honeypot.trim() !== '') {
+    return { success: true, message: 'Message sent. Thank you.' };
+  }
+
+  const result = contactFormSchema.safeParse({
+    name: formData.get('name'),
+    email: formData.get('email'),
+    subject: formData.get('subject'),
+    userMessage: formData.get('userMessage'),
+  });
+
+  if (!result.success) {
+    return {
+      success: false,
+      message: 'Please check the form and try again.',
+      errors: result.error.flatten().fieldErrors,
     };
+  }
 
-    // Validate input using Zod schema
-    const result = contactFormSchema.safeParse(data);
+  const data = result.data;
 
-    if (!result.success) {
-      return {
-        success: false,
-        message: 'Validation failed',
-        errors: result.error.flatten().fieldErrors,
-      };
-    }
-
-    // Send email with validated data
+  try {
     await transporter.sendMail({
       ...mailOptions,
-      ...generateEmailContent(result.data),
+      replyTo: data.email,
+      subject: `New contact: ${data.subject.replace(/[\r\n]+/g, ' ')}`,
+      text: `Name: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.userMessage}`,
+      html: generateEmailHtml(data),
     });
-
-    return {
-      success: true,
-      message: 'Message sent successfully! Thank you for your inquiry.',
-    };
   } catch (error) {
     console.error('Contact form error:', error);
     return {
       success: false,
-      message: 'Failed to send message. Please try again later.',
+      message: 'The message did not send. Please try again later.',
     };
   }
+
+  return { success: true, message: 'Message sent. Thank you.' };
 }

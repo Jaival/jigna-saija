@@ -14,7 +14,7 @@ interface ProjectPageClientProps {
     title: string;
     year: number;
     type: string;
-    imgUrls: string[];
+    images: string[];
   };
 }
 
@@ -61,14 +61,10 @@ export const ProjectPageClient = ({ project }: ProjectPageClientProps) => {
             >
               <span
                 className={`w-2 h-2 rounded-full ${
-                  project.type === 'interiorProjects'
-                    ? 'bg-brand'
-                    : 'bg-primary'
+                  project.type === 'interior' ? 'bg-brand' : 'bg-primary'
                 }`}
               />
-              {project.type === 'interiorProjects'
-                ? 'Interior Design'
-                : 'Architecture'}
+              {project.type === 'interior' ? 'Interior Design' : 'Architecture'}
             </motion.div>
 
             <motion.h1
@@ -111,7 +107,7 @@ export const ProjectPageClient = ({ project }: ProjectPageClientProps) => {
             className="bg-card rounded-2xl p-6 shadow-lg border border-border text-center"
           >
             <div className="text-3xl font-bold text-primary mb-2">
-              {project.imgUrls.length}
+              {project.images.length}
             </div>
             <div className="text-muted-foreground">
               Project Images
@@ -142,7 +138,7 @@ export const ProjectPageClient = ({ project }: ProjectPageClientProps) => {
               id={0}
               transitionId={project.id}
               title={project.title}
-              imageUrls={project.imgUrls}
+              imageUrls={project.images}
             />
           </div>
         </div>
@@ -163,7 +159,7 @@ export const ProjectPageClient = ({ project }: ProjectPageClientProps) => {
                 The {project.title} project represents a perfect blend of modern
                 design principles and functional architecture. Completed in{' '}
                 {project.year}, this{' '}
-                {project.type === 'interiorProjects'
+                {project.type === 'interior'
                   ? 'interior design'
                   : 'architectural'}{' '}
                 project showcases innovative solutions and attention to detail

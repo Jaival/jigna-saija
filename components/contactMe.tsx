@@ -7,7 +7,7 @@ import {
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
-import userData from '@/data/data';
+import { contact } from '@/data/data';
 import { submitContactForm } from '@/app/actions/contact';
 import { useToast } from '@/lib/use-toast';
 import Image from 'next/image';
@@ -100,19 +100,25 @@ export default function ContactMeComponent() {
                 <div className="flex items-center space-x-4">
                   <div
                     className="flex items-center justify-center w-12 h-12 rounded-lg flex-shrink-0 group-hover:scale-110 transition-transform duration-150"
-                    style={{ backgroundColor: 'color-mix(in oklab, var(--color-pine) 10%, transparent)' }}
+                    style={{
+                      backgroundColor:
+                        'color-mix(in oklab, var(--color-pine) 10%, transparent)',
+                    }}
                   >
-                    <Mail className="w-6 h-6" style={{ color: 'var(--color-pine)' }} />
+                    <Mail
+                      className="w-6 h-6"
+                      style={{ color: 'var(--color-pine)' }}
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-lg font-semibold text-foreground">
                       Email
                     </h3>
                     <Link
-                      href={`mailto:${userData.email}`}
+                      href={`mailto:${contact.email}`}
                       className="text-muted-foreground hover:opacity-80 transition-colors break-words text-sm md:text-base"
                     >
-                      {userData.email}
+                      {contact.email}
                     </Link>
                   </div>
                 </div>
@@ -126,7 +132,7 @@ export default function ContactMeComponent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Instagram Card */}
                   <Link
-                    href={userData.socialLinks.instagram}
+                    href={contact.instagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-4 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-[transform,box-shadow] duration-150 ease-out group"
@@ -150,7 +156,7 @@ export default function ContactMeComponent() {
 
                   {/* Facebook Card */}
                   <Link
-                    href={userData.socialLinks.facebook}
+                    href={contact.facebook.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-4 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-[transform,box-shadow] duration-150 ease-out group"
@@ -456,7 +462,9 @@ export default function ContactMeComponent() {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                whileHover={hasHover ? { scale: isSubmitting ? 1 : 1.02 } : undefined}
+                whileHover={
+                  hasHover ? { scale: isSubmitting ? 1 : 1.02 } : undefined
+                }
                 whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
                 className="w-full text-white font-semibold py-3 px-6 rounded-lg hover:shadow-lg transition-[box-shadow,opacity] duration-150 ease-out disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                 style={{

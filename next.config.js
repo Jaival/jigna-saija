@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  
+
   // Performance optimizations
   poweredByHeader: false,
   compress: true,
-  
+
   // Experimental features for better performance
   experimental: {
     // Package optimization for better bundling
@@ -14,7 +14,7 @@ const nextConfig = {
       '@radix-ui/react-dialog',
       '@radix-ui/react-toast',
       'react-hook-form',
-      'motion'
+      'motion',
     ],
     // Optimize bundle sizes
     optimizeServerReact: true,
@@ -24,7 +24,7 @@ const nextConfig = {
       static: 180,
     },
   },
-  
+
   // Image optimization
   images: {
     // Every `quality` a next/image uses must be listed (required since Next 16).
@@ -45,7 +45,18 @@ const nextConfig = {
     // raw.githubusercontent.com lets anyone run /_next/image on any file
     // there and spend this project's transformation quota.
   },
-  
+
+  async redirects() {
+    return [
+      // The project id was misspelt before the redesign.
+      {
+        source: '/projects/avdheshbhai-bunglow',
+        destination: '/projects/avdheshbhai-bungalow',
+        permanent: true,
+      },
+    ];
+  },
+
   // Security headers
   async headers() {
     return [
@@ -54,28 +65,28 @@ const nextConfig = {
         headers: [
           {
             key: 'X-DNS-Prefetch-Control',
-            value: 'on'
+            value: 'on',
           },
           {
             key: 'X-XSS-Protection',
-            value: '1; mode=block'
+            value: '1; mode=block',
           },
           {
             key: 'X-Frame-Options',
-            value: 'SAMEORIGIN'
+            value: 'SAMEORIGIN',
           },
           {
             key: 'X-Content-Type-Options',
-            value: 'nosniff'
+            value: 'nosniff',
           },
           {
             key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin'
-          }
-        ]
-      }
+            value: 'origin-when-cross-origin',
+          },
+        ],
+      },
     ];
   },
-}
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

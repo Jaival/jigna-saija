@@ -15,7 +15,7 @@ import {
   duration,
   spring,
 } from '@/lib/motion';
-import userData from '@/data/data';
+import { projects } from '@/data/projects';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProjectImageTransition } from '@/components/ProjectImageTransition';
@@ -43,17 +43,15 @@ export default function ProjectsComponent() {
   const isSearching = searchInput !== deferredSearch;
 
   // Combine all projects with type information
-  const allProjects = useMemo(() => {
-    const interior = userData.projects.interiorProjects.map((p) => ({
-      ...p,
-      type: 'interior' as const,
-    }));
-    const architecture = userData.projects.architectureProjects.map((p) => ({
-      ...p,
-      type: 'architecture' as const,
-    }));
-    return [...interior, ...architecture];
-  }, []);
+  const allProjects = useMemo(
+    () =>
+      projects.map((p) => ({
+        ...p,
+        imgUrl: p.images[0]!,
+        link: `/projects/${p.id}`,
+      })),
+    [],
+  );
 
   // Filter and sort projects using deferred search value
   const filteredProjects = useMemo(() => {

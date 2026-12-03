@@ -1,14 +1,13 @@
-import { getProject, projects } from '@/data/projects';
-import { PageTransition } from '@/components/PageTransition';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ProjectPageClient } from './ProjectPageClient';
+import { getProject, projects, typeLabel } from '@/data/projects';
+import ImageGallery from '@/components/gallery/ImageGallery';
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
-// Generate metadata for better SEO
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = getProject(id);
@@ -21,22 +20,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${project.title} | Jigna Saija`,
-    description: `View the ${project.title} project by Jigna Saija - Professional architecture and interior design work from ${project.year}.`,
+    title: project.title,
+    description: `${typeLabel[project.type]} project by Jigna Saija, architect and interior designer in Ahmedabad (${project.year}).`,
     openGraph: {
-      title: `${project.title} | Jigna Saija`,
-      description: `View the ${project.title} project by Jigna Saija`,
-      images: project.images.slice(0, 3).map((url) => ({
-        url,
-        width: 1200,
-        height: 630,
-        alt: `${project.title} project image`,
-      })),
+      title: project.title,
+      images: project.images[0]
+        ? [{ url: project.images[0], alt: project.title }]
+        : [],
     },
   };
 }
 
-// Generate static paths for better performance
 export async function generateStaticParams() {
   return projects.map((project) => ({
     id: project.id,
@@ -52,8 +46,20 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
-    <PageTransition>
-      <ProjectPageClient project={project} />
-    </PageTransition>
+    <div className="wrap pt-10 pb-24 md:pt-16 md:pb-32">
+      <Link
+        href="/projects"
+        className="link-quiet -ml-1 inline-flex min-h-11 items-center px-1"
+      >
+        ← All projects
+      </Link>
+      <h1 className="mt-4 text-[clamp(2.25rem,5vw,3.75rem)]">
+        {project.title}
+      </h1>
+      <p className="meta mt-3 mb-10 md:mb-14">
+        {typeLabel[project.type]} · {project.year} · Ahmedabad
+      </p>
+      <ImageGallery title={project.title} imageUrls={project.images} />
+    </div>
   );
 }

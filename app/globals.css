@@ -1,12 +1,5 @@
 @import 'tailwindcss';
 
-/* The old upgrade docs quote class names in prose, and automatic source
-   detection turns those quotes into real (sometimes invalid) utilities. */
-@source not "../plans";
-@source not "../V3_UPGRADE_PLAN.md";
-
-@plugin 'tailwindcss-animate';
-
 @custom-variant dark (&:is(.dark *));
 
 /* Palette: "Concrete". Six colours per mode, nothing else. The accent is for

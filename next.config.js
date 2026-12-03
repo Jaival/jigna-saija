@@ -12,9 +12,7 @@ const nextConfig = {
     optimizePackageImports: [
       'lucide-react',
       '@radix-ui/react-dialog',
-      '@radix-ui/react-toast',
       'react-hook-form',
-      'motion',
     ],
     // Optimize bundle sizes
     optimizeServerReact: true,

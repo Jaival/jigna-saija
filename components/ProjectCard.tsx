@@ -6,10 +6,13 @@ import { type Project, typeLabel } from '@/data/projects';
 export function ProjectCard({
   project,
   sizes,
+  heading: Heading = 'h3',
 }: {
   project: Project;
   /** The `sizes` attribute for the cover, matching the grid it sits in. */
   sizes: string;
+  /** h2 where the grid sits directly under the page's h1. */
+  heading?: 'h2' | 'h3';
 }) {
   return (
     <Link href={`/projects/${project.id}`} className="group block">
@@ -22,9 +25,9 @@ export function ProjectCard({
           className="object-cover"
         />
       </div>
-      <h3 className="mt-4 text-lg underline-offset-4 group-hover:underline">
+      <Heading className="mt-4 text-lg underline-offset-4 group-hover:underline">
         {project.title}
-      </h3>
+      </Heading>
       <p className="meta">
         {typeLabel[project.type]} · {project.year}
       </p>

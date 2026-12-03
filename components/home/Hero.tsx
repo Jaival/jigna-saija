@@ -28,7 +28,6 @@ export function Hero() {
               alt={`${project.title}, exterior`}
               fill
               priority
-              quality={90}
               sizes="(min-width: 1422px) 1280px, 90vw"
               className="object-cover"
             />
@@ -37,7 +36,7 @@ export function Hero() {
         <figcaption className="meta mt-3 flex justify-between gap-4">
           <Link
             href={`/projects/${project.id}`}
-            className="link-quiet text-ink"
+            className="link-quiet py-0.5 text-ink"
           >
             {project.title}
           </Link>

@@ -54,6 +54,7 @@ export default function ProjectsComponent() {
           <li key={project.id}>
             <ProjectCard
               project={project}
+              heading="h2"
               sizes="(min-width: 1422px) 405px, (min-width: 1100px) 30vw, (min-width: 768px) 45vw, 90vw"
             />
           </li>

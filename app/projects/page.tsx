@@ -1,25 +1,26 @@
-import { PageTransition } from '@/components/PageTransition';
 import ProjectsComponent from '@/components/projects';
 import type { Metadata } from 'next';
 import { sharedOpenGraph } from '@/app/shared-metadata';
 
+const description =
+  'Architecture and interior projects by Jigna Saija in Ahmedabad — residences, offices, showrooms and more.';
+
 export const metadata: Metadata = {
   title: 'Projects',
-  description:
-    'Browse interior design and architecture projects by Jigna Saija — residences, offices, showrooms and more.',
+  description,
   openGraph: {
     ...sharedOpenGraph,
     url: '/projects',
     title: 'Projects | Jigna Saija',
-    description:
-      'Browse interior design and architecture projects by Jigna Saija — residences, offices, showrooms and more.',
+    description,
   },
 };
 
 export default function Projects() {
   return (
-    <PageTransition>
+    <div className="wrap pt-10 pb-24 md:pt-16 md:pb-32">
+      <h1 className="text-[clamp(2.25rem,5vw,3.75rem)]">Projects</h1>
       <ProjectsComponent />
-    </PageTransition>
+    </div>
   );
 }

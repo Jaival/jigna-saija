@@ -24,11 +24,22 @@ function escapeHtml(value: string) {
 function generateEmailHtml(data: ContactFormData) {
   const name = escapeHtml(data.name);
   const email = escapeHtml(data.email);
-  const subject = escapeHtml(data.subject);
   const message = escapeHtml(data.userMessage);
   const label =
     'margin:0 0 4px;font-size:13px;color:#5e5f62;text-transform:uppercase;letter-spacing:0.04em;';
   const value = 'margin:0 0 20px;font-size:16px;color:#1c1d1f;';
+  // Optional fields left empty show as a dash.
+  const rows = [
+    ['Project type', data.projectType],
+    ['Stage', data.stage],
+    ['City', data.city],
+    ['Area', data.area],
+  ]
+    .map(
+      ([title, text]) =>
+        `<p style="${label}">${title}</p>\n    <p style="${value}">${text ? escapeHtml(text) : '—'}</p>`,
+    )
+    .join('\n    ');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -45,9 +56,8 @@ function generateEmailHtml(data: ContactFormData) {
     <p style="${value}">${name}</p>
     <p style="${label}">Email</p>
     <p style="${value}"><a href="mailto:${email}" style="color:#7a5c3a;">${email}</a></p>
-    <p style="${label}">Subject</p>
-    <p style="${value}">${subject}</p>
-    <p style="${label}">Message</p>
+    ${rows}
+    <p style="${label}">Brief</p>
     <p style="${value}white-space:pre-wrap;">${message}</p>
   </div>
   <p style="margin:24px 0 0;border-top:1px solid #d6d5d1;padding-top:16px;font-size:13px;color:#5e5f62;">Sent from the contact form. Reply to this email to answer ${name}.</p>
@@ -69,7 +79,10 @@ export async function submitContactForm(
   const result = contactFormSchema.safeParse({
     name: formData.get('name'),
     email: formData.get('email'),
-    subject: formData.get('subject'),
+    city: formData.get('city') ?? '',
+    projectType: formData.get('projectType'),
+    stage: formData.get('stage') ?? '',
+    area: formData.get('area') ?? '',
     userMessage: formData.get('userMessage'),
   });
 
@@ -87,8 +100,17 @@ export async function submitContactForm(
     await transporter.sendMail({
       ...mailOptions,
       replyTo: data.email,
-      subject: `New contact: ${data.subject.replace(/[\r\n]+/g, ' ')}`,
-      text: `Name: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.userMessage}`,
+      subject: `New enquiry: ${data.projectType} — ${data.name.replace(/[\r\n]+/g, ' ')}`,
+      text: [
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Project type: ${data.projectType}`,
+        `Stage: ${data.stage || '—'}`,
+        `City: ${data.city || '—'}`,
+        `Area: ${data.area || '—'}`,
+        '',
+        data.userMessage,
+      ].join('\n'),
       html: generateEmailHtml(data),
     });
   } catch (error) {

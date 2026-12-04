@@ -6,7 +6,7 @@ export default function Footer() {
         <p>
           Site by{' '}
           <a
-            href="https://github.com/jaival"
+            href="https://jaivalsaija.dev/"
             target="_blank"
             rel="noopener noreferrer"
             className="link-quiet inline-flex min-h-11 items-center sm:min-h-0"

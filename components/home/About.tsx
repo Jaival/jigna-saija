@@ -11,20 +11,27 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="wrap section-space scroll-mt-8 border-t border-line"
+      data-reveal="rule"
+      className="draft-rule wrap section-space scroll-mt-8"
     >
       <div className="grid gap-10 md:grid-cols-12 md:gap-12">
-        <div className="relative aspect-[4/5] max-w-md overflow-hidden bg-ph md:col-span-5 md:max-w-none">
+        <div
+          data-reveal="up"
+          className="relative aspect-[4/5] max-w-md overflow-hidden bg-ph md:col-span-5 md:max-w-none"
+        >
           <Image
             src="/images/jignasaija.jpg"
             alt="Jigna Saija"
             fill
             sizes="(min-width: 1422px) 512px, (min-width: 768px) 37vw, 90vw"
-            className="object-cover"
+            className="card-zoom object-cover"
           />
         </div>
 
-        <div className="md:col-span-6 md:col-start-7 md:self-center">
+        <div
+          data-reveal="up"
+          className="md:col-span-6 md:col-start-7 md:self-center"
+        >
           <h2 id="about-heading" className="text-[clamp(1.75rem,3.2vw,2.5rem)]">
             About
           </h2>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { projects, type Project } from '@/data/projects';
 import { ProjectCard } from '@/components/ProjectCard';
 
@@ -50,8 +50,11 @@ export default function ProjectsComponent() {
       </div>
 
       <ul className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-x-8 gap-y-14">
-        {visible.map((project) => (
-          <li key={project.id}>
+        {visible.map((project, index) => (
+          <li
+            key={project.id}
+            style={{ '--reveal-i': index % 3 } as CSSProperties}
+          >
             <ProjectCard
               project={project}
               heading="h2"

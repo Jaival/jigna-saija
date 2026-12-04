@@ -15,22 +15,36 @@ export function ProjectCard({
   heading?: 'h2' | 'h3';
 }) {
   return (
-    <Link href={`/projects/${project.id}`} className="group block">
+    <Link
+      href={`/projects/${project.id}`}
+      data-reveal="up"
+      className="group block"
+    >
       <div className="relative aspect-[4/3] overflow-hidden bg-ph">
         <Image
           src={project.images[0]!}
           alt={project.title}
           fill
           sizes={sizes}
-          className="object-cover"
+          className="card-zoom object-cover"
         />
       </div>
-      <Heading className="mt-4 text-lg underline-offset-4 group-hover:underline">
-        {project.title}
-      </Heading>
-      <p className="meta">
-        {typeLabel[project.type]} · {project.year}
-      </p>
+      <div>
+        <div className="mt-4 flex items-baseline justify-between gap-4">
+          <Heading className="text-lg underline-offset-4 group-hover:underline">
+            {project.title}
+          </Heading>
+          <span
+            aria-hidden="true"
+            className="text-accent transition-transform duration-300 ease-[var(--ease-out)] motion-safe:group-hover:translate-x-1.5"
+          >
+            →
+          </span>
+        </div>
+        <p className="meta">
+          {typeLabel[project.type]} · {project.year}
+        </p>
+      </div>
     </Link>
   );
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 const steps = [
   {
     title: 'Layout options',
@@ -25,11 +26,13 @@ export function Process() {
   return (
     <section
       aria-labelledby="process-heading"
-      className="wrap section-space border-t border-line"
+      data-reveal="rule"
+      className="draft-rule wrap section-space"
     >
       <div className="grid gap-10 md:grid-cols-12 md:gap-12">
         <h2
           id="process-heading"
+          data-reveal="up"
           className="text-[clamp(1.75rem,3.2vw,2.5rem)] md:col-span-4"
         >
           How a project runs
@@ -39,6 +42,8 @@ export function Process() {
           {steps.map((step, index) => (
             <li
               key={step.title}
+              data-reveal="up"
+              style={{ '--reveal-i': index } as CSSProperties}
               className="grid grid-cols-[3rem_1fr] gap-x-4 gap-y-1 border-t border-line py-6 sm:grid-cols-[4rem_14rem_1fr] sm:gap-x-6"
             >
               <span className="meta tabular-nums" aria-hidden="true">

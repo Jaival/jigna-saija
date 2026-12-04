@@ -70,7 +70,7 @@ export default function ImageGallery({ title, imageUrls }: ImageGalleryProps) {
         onOpenChange={(open) => !open && setIndex(null)}
       >
         <DialogContent
-          className="bg-bg fixed inset-0 h-dvh w-screen max-w-none translate-x-0 translate-y-0 border-0 p-0"
+          className="bg-bg fixed inset-0 h-dvh w-screen max-w-none sm:max-w-none translate-x-0 translate-y-0 border-0 p-0"
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0]?.clientX ?? null;
           }}
@@ -91,7 +91,7 @@ export default function ImageGallery({ title, imageUrls }: ImageGalleryProps) {
                   src={current}
                   alt={`${title}, photo ${index + 1}`}
                   fill
-                  sizes="100vw"
+                  sizes="(min-width: 768px) calc(100vw - 12rem), 100vw"
                   quality={90}
                   className="object-contain"
                 />

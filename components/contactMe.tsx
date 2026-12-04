@@ -29,7 +29,7 @@ const inputClass =
   'w-full bg-transparent text-lg outline-none placeholder:text-muted/70 disabled:opacity-60';
 const errorClass = 'mt-1 text-[0.875rem] text-danger';
 const chipClass =
-  'inline-flex min-h-10 cursor-pointer items-center border border-line px-3 text-[0.9375rem] transition-colors duration-150 hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink';
+  'inline-flex min-h-10 cursor-pointer items-center border border-line px-3 text-[0.9375rem] press hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink';
 
 function FieldErrorText({ id, error }: { id: string; error?: FieldError }) {
   if (!error) return null;
@@ -270,7 +270,7 @@ export default function ContactMeComponent() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-12 bg-ink px-8 text-bg transition-opacity duration-150 hover:opacity-90 disabled:opacity-60"
+            className="min-h-12 bg-ink px-8 text-bg press hover:opacity-90 disabled:opacity-60"
           >
             {isSubmitting ? 'Sending…' : 'Issue for review →'}
           </button>

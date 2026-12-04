@@ -1,6 +1,11 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import {
+  startTransition,
+  useState,
+  ViewTransition,
+  type CSSProperties,
+} from 'react';
 import { projects, type Project } from '@/data/projects';
 import { ProjectCard } from '@/components/ProjectCard';
 
@@ -37,8 +42,8 @@ export default function ProjectsComponent() {
             key={value}
             type="button"
             aria-pressed={filter === value}
-            onClick={() => setFilter(value)}
-            className={`min-h-11 rounded-full border px-5 text-[0.9375rem] transition-colors duration-150 ${
+            onClick={() => startTransition(() => setFilter(value))}
+            className={`min-h-11 rounded-full border px-5 text-[0.9375rem] press ${
               filter === value
                 ? 'border-ink bg-ink text-bg'
                 : 'border-line text-ink hover:border-ink'
@@ -49,20 +54,22 @@ export default function ProjectsComponent() {
         ))}
       </div>
 
-      <ul className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-x-8 gap-y-14">
-        {visible.map((project, index) => (
-          <li
-            key={project.id}
-            style={{ '--reveal-i': index % 3 } as CSSProperties}
-          >
-            <ProjectCard
-              project={project}
-              heading="h2"
-              sizes="(min-width: 1422px) 405px, (min-width: 1100px) 30vw, (min-width: 768px) 45vw, 90vw"
-            />
-          </li>
-        ))}
-      </ul>
+      <ViewTransition update="grid-fade" default="none">
+        <ul className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-x-8 gap-y-14">
+          {visible.map((project, index) => (
+            <li
+              key={project.id}
+              style={{ '--reveal-i': index % 3 } as CSSProperties}
+            >
+              <ProjectCard
+                project={project}
+                heading="h2"
+                sizes="(min-width: 1422px) 405px, (min-width: 1100px) 30vw, (min-width: 768px) 45vw, 90vw"
+              />
+            </li>
+          ))}
+        </ul>
+      </ViewTransition>
     </>
   );
 }

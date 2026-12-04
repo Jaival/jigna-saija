@@ -1,19 +1,32 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  ViewTransition,
+} from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 type ImageGalleryProps = {
   title: string;
   imageUrls: string[];
+  /** Names the cover tile so it morphs from the project card. */
+  coverName: string;
 };
 
 const circleButton =
-  'inline-flex size-11 items-center justify-center rounded-full border border-line bg-bg text-ink transition-colors hover:border-ink';
+  'inline-flex size-11 items-center justify-center rounded-full border border-line bg-bg text-ink press hover:border-ink';
 
-export default function ImageGallery({ title, imageUrls }: ImageGalleryProps) {
+export default function ImageGallery({
+  title,
+  imageUrls,
+  coverName,
+}: ImageGalleryProps) {
   const [index, setIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const total = imageUrls.length;
@@ -38,31 +51,44 @@ export default function ImageGallery({ title, imageUrls }: ImageGalleryProps) {
   return (
     <>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-        {imageUrls.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            aria-label={`Open photo ${i + 1} of ${total}`}
-            onClick={() => setIndex(i)}
-            className={`bg-ph relative block w-full cursor-zoom-in overflow-hidden ${
-              i === 0 ? 'aspect-[3/2] md:col-span-2' : 'aspect-[4/3]'
-            }`}
-          >
-            <Image
-              src={src}
-              alt={`${title}, photo ${i + 1}`}
-              fill
-              sizes={
-                i === 0
-                  ? '(min-width: 1280px) 1216px, 90vw'
-                  : '(min-width: 1280px) 596px, (min-width: 768px) 45vw, 90vw'
-              }
-              quality={i === 0 ? 90 : 75}
-              priority={i === 0}
-              className="object-cover"
-            />
-          </button>
-        ))}
+        {imageUrls.map((src, i) => {
+          const tile = (
+            <button
+              type="button"
+              aria-label={`Open photo ${i + 1} of ${total}`}
+              onClick={() => setIndex(i)}
+              className={`bg-ph relative block w-full cursor-zoom-in overflow-hidden ${
+                i === 0 ? 'aspect-[3/2] md:col-span-2' : 'aspect-[4/3]'
+              }`}
+            >
+              <Image
+                src={src}
+                alt={`${title}, photo ${i + 1}`}
+                fill
+                sizes={
+                  i === 0
+                    ? '(min-width: 1280px) 1216px, 90vw'
+                    : '(min-width: 1280px) 596px, (min-width: 768px) 45vw, 90vw'
+                }
+                quality={i === 0 ? 90 : 75}
+                priority={i === 0}
+                className="object-cover"
+              />
+            </button>
+          );
+          return i === 0 ? (
+            <ViewTransition
+              key={src}
+              name={coverName}
+              share="morph"
+              default="none"
+            >
+              {tile}
+            </ViewTransition>
+          ) : (
+            <Fragment key={src}>{tile}</Fragment>
+          );
+        })}
       </div>
 
       <Dialog
@@ -85,7 +111,10 @@ export default function ImageGallery({ title, imageUrls }: ImageGalleryProps) {
           <DialogTitle className="sr-only">{title}</DialogTitle>
           {index !== null && current && (
             <>
-              <div className="absolute inset-x-0 top-0 bottom-20 md:inset-x-24">
+              <div
+                data-slot="lightbox-photo"
+                className="absolute inset-x-0 top-0 bottom-20 md:inset-x-24"
+              >
                 <Image
                   key={current}
                   src={current}

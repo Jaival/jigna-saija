@@ -17,7 +17,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       className={cn(
-        'inline-flex size-11 items-center justify-center rounded-full border border-line text-ink transition-colors duration-150 hover:border-ink [&_svg]:size-[18px]',
+        'inline-flex size-11 items-center justify-center rounded-full border border-line text-ink press hover:border-ink [&_svg]:size-[18px]',
         className,
       )}
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}

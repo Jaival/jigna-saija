@@ -87,6 +87,19 @@
   }
 }
 
+/* Press feedback for buttons: a 3% scale-down while held. Owns the element's
+   transition, so do not combine it with transition-* or duration-* classes. */
+@utility press {
+  transition-property: color, background-color, border-color, opacity, scale;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.97;
+    }
+  }
+}
+
 @layer base {
   *,
   ::after,
@@ -157,14 +170,15 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Motion. Every rule that hides or moves content sits inside
-   prefers-reduced-motion: no-preference, and the scroll reveals also wait for
-   .reveal-ready (set by RevealOnScroll). Without JavaScript or with reduced
-   motion, everything shows at rest.
+   Motion. Movement sits inside prefers-reduced-motion: no-preference; under
+   reduce, reveals and the page change only fade. The scroll reveals also wait
+   for .reveal-ready (set by RevealOnScroll). Without JavaScript, everything
+   shows at rest.
    ------------------------------------------------------------------------ */
 
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 /* Section rule: a thin line with end ticks, like a dimension line on a
@@ -224,7 +238,6 @@
 @keyframes vt-in {
   from {
     opacity: 0;
-    translate: 0 8px;
   }
 }
 
@@ -246,12 +259,12 @@
     animation: photo-in 1200ms var(--ease-out) 250ms both;
   }
 
-  /* Scroll reveals. --reveal-i staggers items in a row by 90ms each. */
+  /* Scroll reveals. --reveal-i staggers items in a row by 60ms each. */
   .reveal-ready [data-reveal='up'] {
     transition:
       opacity 700ms var(--ease-out),
       translate 700ms var(--ease-out);
-    transition-delay: calc(var(--reveal-i, 0) * 90ms);
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
   }
   .reveal-ready [data-reveal='up']:not([data-revealed]) {
     opacity: 0;
@@ -273,17 +286,77 @@
 
   /* Page cross-fade (the <ViewTransition default="page"> in the layout). */
   ::view-transition-old(.page) {
-    animation: vt-out 160ms ease-out both;
+    animation: vt-out 120ms var(--ease-out) both;
   }
   ::view-transition-new(.page) {
-    animation: vt-in 360ms var(--ease-out) 80ms both;
+    animation: vt-in 200ms var(--ease-out) both;
+  }
+
+  /* Card photo morphs into the project page cover (share="morph"). */
+  ::view-transition-group(.morph) {
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-in-out);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  /* No movement, but keep short fades so changes are still visible. */
+  .reveal-ready [data-reveal='up'] {
+    transition: opacity 200ms var(--ease-out);
+  }
+  .reveal-ready [data-reveal='up']:not([data-revealed]) {
+    opacity: 0;
+  }
+  ::view-transition-group(*) {
+    animation: none;
+  }
+  ::view-transition-old(.page) {
+    animation: vt-out 120ms var(--ease-out) both;
+  }
+  ::view-transition-new(.page) {
+    animation: vt-in 200ms var(--ease-out) both;
+  }
+}
+
+/* Project filter cross-fade (the <ViewTransition update="grid-fade"> in
+   components/projects.tsx). Opacity only, so it also runs under reduced
+   motion. */
+::view-transition-old(.grid-fade) {
+  animation: vt-out 120ms var(--ease-out) both;
+}
+::view-transition-new(.grid-fade) {
+  animation: vt-in 200ms var(--ease-out) both;
+}
+
+/* Lightbox: overlay and content fade in and out. Radix keeps the dialog
+   mounted until the exit animation ends, so the exit uses a keyframe. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dialog-photo-in {
+  from {
+    scale: 0.98;
+  }
+}
+
+[data-slot='dialog-overlay'][data-state='open'],
+[data-slot='dialog-content'][data-state='open'] {
+  animation: dialog-in 200ms var(--ease-out);
+}
+[data-slot='dialog-overlay'][data-state='closed'],
+[data-slot='dialog-content'][data-state='closed'] {
+  animation: dialog-out 150ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='dialog-content'][data-state='open'] [data-slot='lightbox-photo'] {
+    animation: dialog-photo-in 200ms var(--ease-out);
   }
 }

@@ -63,7 +63,7 @@ function DialogContent({
         {children}
         <DialogPrimitive.Close
           aria-label="Close"
-          className="border-line bg-bg text-ink hover:border-ink absolute top-4 right-4 inline-flex size-11 items-center justify-center rounded-full border transition-colors"
+          className="border-line bg-bg text-ink hover:border-ink absolute top-4 right-4 inline-flex size-11 items-center justify-center rounded-full border press"
         >
           <XIcon aria-hidden className="size-5" />
         </DialogPrimitive.Close>

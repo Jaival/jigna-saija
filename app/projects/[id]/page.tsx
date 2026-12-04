@@ -59,7 +59,11 @@ export default async function ProjectPage({ params }: Props) {
       <p className="meta mt-3 mb-10 md:mb-14">
         {typeLabel[project.type]} · {project.year} · Ahmedabad
       </p>
-      <ImageGallery title={project.title} imageUrls={project.images} />
+      <ImageGallery
+        title={project.title}
+        imageUrls={project.images}
+        coverName={`cover-${project.id}`}
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ViewTransition } from 'react';
 import { type Project, typeLabel } from '@/data/projects';
 
 /** A 4:3 cover photo with the project name and "Type · Year" below it. */
@@ -20,15 +21,17 @@ export function ProjectCard({
       data-reveal="up"
       className="group block"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-ph">
-        <Image
-          src={project.images[0]!}
-          alt={project.title}
-          fill
-          sizes={sizes}
-          className="card-zoom object-cover"
-        />
-      </div>
+      <ViewTransition name={`cover-${project.id}`} share="morph" default="none">
+        <div className="relative aspect-[4/3] overflow-hidden bg-ph">
+          <Image
+            src={project.images[0]!}
+            alt={project.title}
+            fill
+            sizes={sizes}
+            className="card-zoom object-cover"
+          />
+        </div>
+      </ViewTransition>
       <div>
         <div className="mt-4 flex items-baseline justify-between gap-4">
           <Heading className="text-lg underline-offset-4 group-hover:underline">

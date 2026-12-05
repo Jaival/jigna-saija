@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { getProject, typeLabel } from '@/data/projects';
+import { typeLabel, type ProjectId } from '@/data/projects';
+import { getProject } from '@/lib/projects';
 
-const HERO_PROJECT_ID = 'avdheshbhai-bungalow';
+const HERO_PROJECT_ID: ProjectId = 'avdheshbhai-bungalow';
 
 export function Hero() {
-  const project = getProject(HERO_PROJECT_ID)!;
+  const project = getProject(HERO_PROJECT_ID);
 
   return (
     <section className="wrap pt-10 pb-[clamp(5rem,11vw,10rem)] md:pt-16">
@@ -26,7 +27,7 @@ export function Hero() {
         <Link href={`/projects/${project.id}`} className="block">
           <div className="hero-photo relative h-[clamp(280px,46vw,620px)] overflow-hidden bg-ph">
             <Image
-              src={project.images[0]!}
+              src={project.cover}
               alt={`${project.title}, exterior`}
               fill
               priority

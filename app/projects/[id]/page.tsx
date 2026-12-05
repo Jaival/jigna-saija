@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getProject, projects, typeLabel } from '@/data/projects';
+import { typeLabel } from '@/data/projects';
+import { findProject, projects } from '@/lib/projects';
 import ImageGallery from '@/components/gallery/ImageGallery';
+import { sharedOpenGraph } from '@/app/shared-metadata';
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -10,7 +12,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const project = getProject(id);
+  const project = findProject(id);
 
   if (!project) {
     return {
@@ -23,13 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.title,
     description: `${typeLabel[project.type]} project by Jigna Saija, architect and interior designer in Ahmedabad (${project.year}).`,
     openGraph: {
-      title: project.title,
-      images: project.images[0]
-        ? [{ url: project.images[0], alt: project.title }]
-        : [],
+      ...sharedOpenGraph,
+      url: `/projects/${project.id}`,
+      title: `${project.title} | Jigna Saija`,
+      images: [{ url: project.cover, alt: project.title }],
     },
   };
 }
+
+// Photo lists are read from disk at build time, so only built ids exist.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -39,7 +44,7 @@ export async function generateStaticParams() {
 
 export default async function ProjectPage({ params }: Props) {
   const { id } = await params;
-  const project = getProject(id);
+  const project = findProject(id);
 
   if (!project) {
     notFound();

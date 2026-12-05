@@ -6,27 +6,26 @@ import {
   ViewTransition,
   type CSSProperties,
 } from 'react';
-import { projects, type Project } from '@/data/projects';
+import { typeLabel, type ProjectType } from '@/data/projects';
+import type { ProjectSummary } from '@/lib/projects';
 import { ProjectCard } from '@/components/ProjectCard';
 
-type Filter = 'all' | Project['type'];
+type Filter = 'all' | ProjectType;
 
-const filters: { value: Filter; label: string; count: number }[] = [
-  { value: 'all', label: 'All', count: projects.length },
-  {
-    value: 'architecture',
-    label: 'Architecture',
-    count: projects.filter((p) => p.type === 'architecture').length,
-  },
-  {
-    value: 'interior',
-    label: 'Interior',
-    count: projects.filter((p) => p.type === 'interior').length,
-  },
-];
-
-export default function ProjectsComponent() {
+export default function ProjectsComponent({
+  projects,
+}: {
+  projects: ProjectSummary[];
+}) {
   const [filter, setFilter] = useState<Filter>('all');
+  const filters: { value: Filter; label: string; count: number }[] = [
+    { value: 'all', label: 'All', count: projects.length },
+    ...(['architecture', 'interior'] as const).map((type) => ({
+      value: type,
+      label: typeLabel[type],
+      count: projects.filter((p) => p.type === type).length,
+    })),
+  ];
   const visible =
     filter === 'all' ? projects : projects.filter((p) => p.type === filter);
 

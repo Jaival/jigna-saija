@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
-import { type Project, typeLabel } from '@/data/projects';
+import { typeLabel } from '@/data/projects';
+import type { ProjectSummary } from '@/lib/projects';
 
 /** A 4:3 cover photo with the project name and "Type · Year" below it. */
 export function ProjectCard({
@@ -9,7 +10,7 @@ export function ProjectCard({
   sizes,
   heading: Heading = 'h3',
 }: {
-  project: Project;
+  project: ProjectSummary;
   /** The `sizes` attribute for the cover, matching the grid it sits in. */
   sizes: string;
   /** h2 where the grid sits directly under the page's h1. */
@@ -24,7 +25,7 @@ export function ProjectCard({
       <ViewTransition name={`cover-${project.id}`} share="morph" default="none">
         <div className="relative aspect-[4/3] overflow-hidden bg-ph">
           <Image
-            src={project.images[0]!}
+            src={project.cover}
             alt={project.title}
             fill
             sizes={sizes}

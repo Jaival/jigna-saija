@@ -70,7 +70,7 @@ export default function ImageGallery({
                     ? '(min-width: 1280px) 1216px, 90vw'
                     : '(min-width: 1280px) 596px, (min-width: 768px) 45vw, 90vw'
                 }
-                quality={i === 0 ? 90 : 75}
+                quality={i === 0 ? 80 : 75}
                 priority={i === 0}
                 className="object-cover"
               />
@@ -121,7 +121,7 @@ export default function ImageGallery({
                   alt={`${title}, photo ${index + 1}`}
                   fill
                   sizes="(min-width: 768px) calc(100vw - 12rem), 100vw"
-                  quality={90}
+                  quality={80}
                   className="object-contain"
                 />
               </div>

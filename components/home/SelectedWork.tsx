@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ProjectCard } from '@/components/ProjectCard';
-import { getProject, projects } from '@/data/projects';
+import type { ProjectId } from '@/data/projects';
+import { getProject, projects } from '@/lib/projects';
 
-const SELECTED_IDS = [
+const SELECTED_IDS: ProjectId[] = [
   'shekhani-office',
   'noorani-residence',
   'bungalow-at-bopal',
@@ -11,7 +12,7 @@ const SELECTED_IDS = [
 ];
 
 export function SelectedWork() {
-  const selected = SELECTED_IDS.map((id) => getProject(id)!);
+  const selected = SELECTED_IDS.map((id) => getProject(id));
 
   return (
     <section

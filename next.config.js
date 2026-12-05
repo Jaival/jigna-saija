@@ -26,9 +26,10 @@ const nextConfig = {
   // Image optimization
   images: {
     // Every `quality` a next/image uses must be listed (required since Next 16).
-    // 75: small thumbnails (the default). 90: cards, gallery tiles and the
-    // lightbox. Each extra value multiplies the variants Vercel bills for.
-    qualities: [75, 90],
+    // 75 (the default): cards and gallery tiles. 80: the large gallery cover and
+    // the lightbox, matching the quality-80 sources (more adds bytes, not
+    // detail). Each extra value multiplies the variants Vercel bills for.
+    qualities: [75, 80],
     // Vercel bills one transformation per (image, width, quality, format).
     // WebP only: adding AVIF doubles every variant.
     formats: ['image/webp'],

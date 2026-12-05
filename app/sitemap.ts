@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { projects } from '@/data/projects';
+import { projects } from '@/lib/projects';
 
 const baseUrl = 'https://jignasaija.vercel.app';
 

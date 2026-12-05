@@ -1,62 +1,46 @@
-# Jigna Saija Portfolio
+# Jigna Saija — portfolio
 
-A personal portfolio website showcasing the work, skills, and professional experience of Jigna Saija.
+Portfolio site for Jigna Saija, architect and interior designer in Ahmedabad.
+Live at <https://jignasaija.vercel.app>.
 
-## 🚀 Features
+## Stack
 
-- Responsive design for optimal viewing on all devices
-- Portfolio project showcase
-- Skills and expertise section
-- Contact form
-- Professional experience timeline
-- About me section
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS v4, configured in `app/globals.css` (no JS config)
+- Fonts via `next/font`: Archivo (headings, logo) and Inter (body)
+- `next-themes` for light/dark (follows the system setting by default)
+- Contact form: react-hook-form + zod on the client, a server action that
+  sends mail with nodemailer (`lib/transporter.ts`)
 
-## 💻 Technologies Used
+## Where things live
 
-- [Next.js](https://nextjs.org/) - React framework for production
-- [React](https://reactjs.org/) - JavaScript library for building user interfaces
-- [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [Motion](https://motion.dev/) - Animation library
+| What | Where |
+| --- | --- |
+| Projects (title, year, type, photos) | `data/projects.ts` — first image is the cover |
+| Email and social links | `data/data.ts` |
+| Colours, spacing, type | `app/globals.css` (`--bg`, `--ink`, `--muted`, `--line`, `--ph`, `--accent`) |
+| Home page sections | `components/home/` |
+| Photos | `public/images/{architecture,interior}_projects/<project>/` |
 
-## 🛠️ Installation
+To add a project: put the photos in a new folder under `public/images/…`
+and add an entry to `data/projects.ts`. The list sorts itself by year.
+
+To add the client quote on the home page: fill `clientQuote` in
+`components/home/About.tsx`.
+
+## Develop
 
 ```bash
-# Clone the repository
-git clone https://github.com/jaival/jigna-saija.git
-
-# Navigate to project directory
-cd jigna-saija
-
-# Install dependencies
 bun install
-```
-
-## 🚀 Getting Started
-
-Run the development server:
-
-```bash
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Environment variables for the contact form are in `.env.example`.
 
-## 🏗️ Project Structure
+## Checks
 
+```bash
+bun run lint
+bun run format:check
+bun run build   # also the type check
 ```
-jigna-saija/
-├── components/    # Reusable UI components
-├── pages/         # Pages and routes
-├── public/        # Static assets
-├── styles/        # CSS/styling files
-└── ...
-```
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📞 Contact
-
-Jaival Saija - [work.saijajaival@gmail.com](mailto:work.saijajaival@gmail.com)

@@ -3,7 +3,7 @@
 import { useTheme } from 'next-themes';
 import { useEffect } from 'react';
 
-const COLORS = { light: '#fcfaf6', dark: '#120f0c' } as const;
+const COLORS = { light: '#eeedea', dark: '#141516' } as const;
 
 /**
  * next-themes switches a class, but <meta name="theme-color"> is matched by

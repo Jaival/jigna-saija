@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * The JiiJ Designs wordmark, redrawn as SVG so it follows the theme: the
- * letters take `currentColor` and the two i's take the clay brand colour.
+ * letters take `currentColor` and the two i's take the accent colour.
  * The old PNGs were white-on-transparent and vanished on light backgrounds.
  */
 export function Logo({
@@ -32,8 +32,8 @@ export function Logo({
         <path d="M334 34H414V186a54 54 0 0 1-54 54h-4a38 38 0 0 1-26-11" />
       </g>
 
-      {/* ii: the brand accent */}
-      <g className="fill-brand">
+      {/* ii: the accent */}
+      <g className="fill-accent">
         <circle cx="205" cy="22" r="16" />
         <rect x="194" y="66" width="22" height="160" rx="3" />
         <circle cx="285" cy="22" r="16" />
@@ -43,18 +43,20 @@ export function Logo({
       {/* divider */}
       <rect x="484" y="0" width="4" height="280" rx="2" fill="currentColor" />
 
-      {/* Titillium squeezed to 62% width stands in for the condensed face of
+      {/* Archivo at its narrowest width stands in for the condensed face of
           the original artwork. */}
       <text
-        transform="translate(522 0) scale(0.62 1)"
-        x="0"
+        x="522"
         y="204"
         fill="currentColor"
         fontSize="182"
-        fontWeight="700"
-        textLength="1030"
+        fontWeight="600"
+        textLength="639"
         lengthAdjust="spacing"
-        style={{ fontFamily: 'var(--font-titillium-web), sans-serif' }}
+        style={{
+          fontFamily: 'var(--font-archivo), sans-serif',
+          fontStretch: '62.5%',
+        }}
       >
         DESIGNS
       </text>

@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/projects', label: 'Projects' },
-  { href: '/#about', label: 'About' },
   { href: '/contact-me', label: 'Contact' },
 ];
 
@@ -28,8 +27,7 @@ export default function NavBar() {
         <nav aria-label="Main" className="flex items-center sm:gap-3">
           <ul className="flex items-center">
             {navLinks.map((link) => {
-              const isActive =
-                !link.href.includes('#') && pathname.startsWith(link.href);
+              const isActive = pathname.startsWith(link.href);
               return (
                 <li key={link.href}>
                   <Link

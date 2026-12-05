@@ -1,4 +1,8 @@
-import nodemailer, { Transporter, SendMailOptions, SentMessageInfo } from 'nodemailer';
+import nodemailer, {
+  Transporter,
+  SendMailOptions,
+  SentMessageInfo,
+} from 'nodemailer';
 
 // Define TypeScript interfaces for better type safety
 export interface EmailConfig {
@@ -16,7 +20,9 @@ const to = process.env.toEmail;
 
 // Validate required environment variables
 if (!user || !pass) {
-  console.error('Email configuration error: userEmail and userPass environment variables are required');
+  console.error(
+    'Email configuration error: userEmail and userPass environment variables are required',
+  );
   // Depending on your application's needs, you might want to throw an error here
   // throw new Error('Email configuration missing');
 }
@@ -25,8 +31,8 @@ if (!user || !pass) {
 export const transporter: Transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user:user,
-    pass:pass,
+    user: user,
+    pass: pass,
   },
 });
 
@@ -37,7 +43,9 @@ export const mailOptions: SendMailOptions = {
 };
 
 // Helper function to send emails more easily
-export const sendEmail = async (options: EmailConfig): Promise<SentMessageInfo> => {
+export const sendEmail = async (
+  options: EmailConfig,
+): Promise<SentMessageInfo> => {
   try {
     return await transporter.sendMail({
       ...mailOptions,

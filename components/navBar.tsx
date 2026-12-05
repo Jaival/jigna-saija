@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/projects', label: 'Projects' },
-  { href: '/#about', label: 'About' },
   { href: '/contact-me', label: 'Contact' },
 ];
 
@@ -17,26 +16,25 @@ export default function NavBar() {
 
   return (
     <header className="pt-[env(safe-area-inset-top,0px)]">
-      <div className="wrap flex h-20 items-center justify-between gap-4 md:h-24">
-        <Link href="/" className="-my-2 py-2">
+      <div className="wrap flex h-20 items-center justify-between gap-2 md:h-24">
+        <Link href="/" className="inline-flex min-h-11 shrink-0 items-center">
           <Logo
             title="JiiJ Designs, home"
-            className="w-28 text-ink sm:w-36 md:w-40"
+            className="w-[88px] text-ink sm:w-36 md:w-40"
           />
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3">
+        <nav aria-label="Main" className="flex items-center sm:gap-3">
           <ul className="flex items-center">
             {navLinks.map((link) => {
-              const isActive =
-                !link.href.includes('#') && pathname.startsWith(link.href);
+              const isActive = pathname.startsWith(link.href);
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'inline-flex min-h-11 items-center px-2 text-[0.9375rem] underline-offset-[6px] sm:px-3 sm:text-base',
+                      'inline-flex min-h-11 items-center px-1.5 text-[0.9375rem] underline-offset-[6px] sm:px-3 sm:text-base',
                       isActive
                         ? 'underline decoration-1'
                         : 'text-muted hover:text-ink',

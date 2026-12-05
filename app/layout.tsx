@@ -1,12 +1,12 @@
 import Footer from '@/components/footer';
 import Navbar from '@/components/navBar';
 import { Providers } from '@/components/provider';
-import { Toaster } from '@/components/ui/toaster';
+import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { ThemeColorSync } from '@/components/ThemeColorSync';
 import { Analytics } from '@vercel/analytics/next';
 import { Metadata, Viewport } from 'next';
 import { Archivo, Inter } from 'next/font/google';
-import React from 'react';
+import React, { ViewTransition } from 'react';
 import './globals.css';
 
 // Headings and the logo. Variable, with the width axis so the logo can use a
@@ -80,11 +80,13 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${archivo.variable} ${inter.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="flex min-h-svh flex-col antialiased">
         <Providers>
           <ThemeColorSync />
+          <RevealOnScroll />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:px-4 focus:py-3 focus:bg-ink focus:text-bg"
@@ -93,10 +95,10 @@ export default function RootLayout({
           </a>
           <Navbar />
           <main id="main-content" className="flex-1">
-            {children}
+            {/* Cross-fades the page content on navigation. */}
+            <ViewTransition default="page">{children}</ViewTransition>
           </main>
           <Footer />
-          <Toaster />
         </Providers>
         <Analytics />
       </body>

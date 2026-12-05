@@ -12,7 +12,7 @@ export const sharedOpenGraph = {
       url: '/opengraph-image',
       width: 1200,
       height: 630,
-      alt: 'Jigna Saija | Architect & Interior Designer',
+      alt: 'Jigna Saija, architect and interior designer in Ahmedabad',
     },
   ],
 } satisfies NonNullable<Metadata['openGraph']>;

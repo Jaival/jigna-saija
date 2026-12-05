@@ -32,8 +32,8 @@ const nextConfig = {
     // Vercel bills one transformation per (image, width, quality, format).
     // WebP only: adding AVIF doubles every variant.
     formats: ['image/webp'],
-    // Capped at 1920: source images are at most 1920px on the long edge, so
-    // wider variants would only re-encode the same pixels.
+    // Capped at 1920: source images are at most 1600px on the long edge
+    // (quality 80 JPEG), and next/image never upscales past the source.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     // Images in /public never change in place, so keep each transformation

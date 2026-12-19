@@ -1,0 +1,66 @@
+# Runs on every pull request and every push to main. A red check on a PR
+# means "don't merge". No path filter and no job condition: a skipped job
+# counts as passed, so the required check must always run.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to the same PR cancels the run for the old commit.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Least privilege: the job only reads the repository.
+permissions:
+  contents: read
+
+env:
+  # The repo does not pin Bun (no packageManager field, no .bun-version).
+  # This matches the local toolchain that wrote bun.lock. Bump it here and
+  # locally together.
+  BUN_VERSION: 1.4.4
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  # The job name is the required-check name in branch protection. Keep it stable.
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # lib/transporter.ts reads these at import time and only logs if they are
+      # missing. The build never sends mail, so placeholders are enough and the
+      # job holds no secrets (it also runs for pull requests from forks).
+      userEmail: ci@example.invalid
+      userPass: ci-placeholder
+      toEmail: ci@example.invalid
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      # Downloaded packages, keyed on the lockfile.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      # Next.js incremental build cache.
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'data/**') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
+
+      # --frozen-lockfile fails if package.json and bun.lock disagree.
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run format:check
+      # Also the only type check (AGENTS.md).
+      - run: bun run build

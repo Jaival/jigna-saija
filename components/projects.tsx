@@ -1,23 +1,32 @@
 'use client';
 
 import {
+  Suspense,
   startTransition,
-  useState,
   ViewTransition,
   type CSSProperties,
 } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { typeLabel, type ProjectType } from '@/data/projects';
 import type { ProjectSummary } from '@/lib/projects';
 import { ProjectCard } from '@/components/ProjectCard';
 
 type Filter = 'all' | ProjectType;
 
-export default function ProjectsComponent({
+function parseFilter(param: string | null): Filter {
+  if (param === 'architecture' || param === 'interior') return param;
+  return 'all';
+}
+
+function ProjectsView({
   projects,
+  filter,
+  onFilter,
 }: {
   projects: ProjectSummary[];
+  filter: Filter;
+  onFilter: (value: Filter) => void;
 }) {
-  const [filter, setFilter] = useState<Filter>('all');
   const filters: { value: Filter; label: string; count: number }[] = [
     { value: 'all', label: 'All', count: projects.length },
     ...(['architecture', 'interior'] as const).map((type) => ({
@@ -41,8 +50,8 @@ export default function ProjectsComponent({
             key={value}
             type="button"
             aria-pressed={filter === value}
-            onClick={() => startTransition(() => setFilter(value))}
-            className={`min-h-11 rounded-full border px-5 text-[0.9375rem] press ${
+            onClick={() => onFilter(value)}
+            className={`min-h-11 border px-5 text-[0.9375rem] press ${
               filter === value
                 ? 'border-ink bg-ink text-bg'
                 : 'border-line text-ink hover:border-ink'
@@ -63,6 +72,7 @@ export default function ProjectsComponent({
               <ProjectCard
                 project={project}
                 heading="h2"
+                eager={index < 3}
                 sizes="(min-width: 1422px) 405px, (min-width: 1100px) 30vw, (min-width: 768px) 45vw, 90vw"
               />
             </li>
@@ -70,5 +80,42 @@ export default function ProjectsComponent({
         </ul>
       </ViewTransition>
     </>
+  );
+}
+
+function ProjectsWithSearchParams({
+  projects,
+}: {
+  projects: ProjectSummary[];
+}) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const filter = parseFilter(searchParams.get('type'));
+
+  const handleFilter = (value: Filter) => {
+    const nextUrl = value === 'all' ? '/projects' : `/projects?type=${value}`;
+    startTransition(() => {
+      router.replace(nextUrl, { scroll: false });
+    });
+  };
+
+  return (
+    <ProjectsView projects={projects} filter={filter} onFilter={handleFilter} />
+  );
+}
+
+export default function ProjectsComponent({
+  projects,
+}: {
+  projects: ProjectSummary[];
+}) {
+  return (
+    <Suspense
+      fallback={
+        <ProjectsView projects={projects} filter="all" onFilter={() => {}} />
+      }
+    >
+      <ProjectsWithSearchParams projects={projects} />
+    </Suspense>
   );
 }

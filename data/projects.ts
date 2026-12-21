@@ -13,6 +13,8 @@ export type ProjectEntry = {
   dir: string;
   /** File name of the cover photo. Defaults to the lowest-numbered photo. */
   cover?: string;
+  /** City shown on the project page when known. */
+  location?: string;
 };
 
 /**
@@ -56,6 +58,7 @@ export const projectEntries = [
     year: 2022,
     type: 'interior',
     dir: 'interior_projects/mr_kundeliya_kolkata',
+    location: 'Kolkata',
   },
   {
     id: 'mr-rakesh',

@@ -9,12 +9,15 @@ export function ProjectCard({
   project,
   sizes,
   heading: Heading = 'h3',
+  eager = false,
 }: {
   project: ProjectSummary;
   /** The `sizes` attribute for the cover, matching the grid it sits in. */
   sizes: string;
   /** h2 where the grid sits directly under the page's h1. */
   heading?: 'h2' | 'h3';
+  /** Eagerly load above-the-fold covers. */
+  eager?: boolean;
 }) {
   return (
     <Link
@@ -28,6 +31,7 @@ export function ProjectCard({
             src={project.cover}
             alt={project.title}
             fill
+            loading={eager ? 'eager' : undefined}
             sizes={sizes}
             className="card-zoom object-cover"
           />

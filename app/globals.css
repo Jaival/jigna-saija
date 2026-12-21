@@ -222,12 +222,11 @@
     translate: 0 12px;
   }
 }
-/* The photo fades in over its grey placeholder and settles from a slight
-   zoom. The placeholder stays, so the frame never looks empty. */
+/* The photo settles from a slight zoom without hiding the LCP image at
+   opacity 0. The placeholder stays, so the frame never looks empty. */
 @keyframes photo-in {
   from {
-    opacity: 0;
-    scale: 1.03;
+    scale: 1.02;
   }
 }
 @keyframes vt-out {
@@ -248,15 +247,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero, once on load: headline rises, caption and photo fade in. */
+  /* Hero, once on load: headline rises, caption fades in, photo settles. */
   .hero-rise {
-    animation: rise 900ms var(--ease-out) both;
+    animation: rise 450ms var(--ease-out) both;
   }
   .hero-in {
-    animation: fade-up 700ms var(--ease-out) 200ms both;
+    animation: fade-up 400ms var(--ease-out) 100ms both;
   }
   .hero-photo img {
-    animation: photo-in 1200ms var(--ease-out) 250ms both;
+    animation: photo-in 500ms var(--ease-out) both;
   }
 
   /* Scroll reveals. --reveal-i staggers items in a row by 60ms each. */

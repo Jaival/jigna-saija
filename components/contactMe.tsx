@@ -2,7 +2,7 @@
 import { contact } from '@/data/data';
 import { submitContactForm } from '@/app/actions/contact';
 import { projectStages, projectTypes } from '@/lib/types/contactFormType';
-import { useForm, type FieldError } from 'react-hook-form';
+import { useForm, useWatch, type FieldError } from 'react-hook-form';
 import { useState } from 'react';
 
 interface FormFields {
@@ -26,10 +26,10 @@ const cellClass =
 const labelClass =
   'mb-1 block text-[0.75rem] tracking-[0.12em] text-muted uppercase';
 const inputClass =
-  'w-full bg-transparent text-lg outline-none placeholder:text-muted/70 disabled:opacity-60';
+  'w-full bg-transparent text-lg placeholder:text-muted disabled:opacity-60';
 const errorClass = 'mt-1 text-[0.875rem] text-danger';
 const chipClass =
-  'inline-flex min-h-10 cursor-pointer items-center border border-line px-3 text-[0.9375rem] press hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink';
+  'inline-flex min-h-11 cursor-pointer items-center border border-line px-3 text-[0.9375rem] press hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink';
 
 function FieldErrorText({ id, error }: { id: string; error?: FieldError }) {
   if (!error) return null;
@@ -51,8 +51,11 @@ export default function ContactMeComponent() {
     register,
     handleSubmit,
     reset,
+    control,
+    setValue,
     formState: { errors },
   } = useForm<FormFields>({ mode: 'onBlur' });
+  const selectedStage = useWatch({ control, name: 'stage' });
 
   const onSubmit = async (data: FormFields) => {
     setIsSubmitting(true);
@@ -200,6 +203,11 @@ export default function ContactMeComponent() {
                   value={stage}
                   className="peer sr-only"
                   {...register('stage')}
+                  onClick={() => {
+                    if (selectedStage === stage) {
+                      setValue('stage', '', { shouldDirty: true });
+                    }
+                  }}
                 />
                 <span className={chipClass}>{stage}</span>
               </label>
